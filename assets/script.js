@@ -96,7 +96,6 @@
   const $ = (s, r = document) => r.querySelector(s);
   let lang = 'uk';
   let cat = 'coffee';
-  try { lang = localStorage.getItem('lang') || ((navigator.language || '').startsWith('uk') ? 'uk' : (navigator.language || '').startsWith('en') ? 'en' : 'uk'); } catch (e) {}
 
   const t = k => (I18N[lang] && I18N[lang][k]) || k;
 
@@ -197,7 +196,6 @@
     document.querySelectorAll('#gallery-grid img').forEach(i => { i.alt = i.dataset[lang]; });
     renderReviews();
     updateStatus();
-    try { localStorage.setItem('lang', lang); } catch (e) {}
   }
 
   /* init */
